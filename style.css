@@ -1,0 +1,157 @@
+/* ==============================
+   Base styles
+   ============================== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: #ffffff;
+  color: #071b2c;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ==============================
+   Specialists section
+   ============================== */
+.specialists-section {
+  width: min(1200px, calc(100% - 48px));
+  margin: 80px auto;
+}
+
+.section-title {
+  margin: 0 0 40px;
+  color: #303030;
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* ==============================
+   Cards layout
+   Desktop: four cards in one row
+   ============================== */
+.specialists-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+/* ==============================
+   Specialist card
+   Default: white background / blue text
+   Hover: blue background / white text
+   ============================== */
+.specialist-card {
+  min-height: 286px;
+  padding: 39px 28px 28px;
+  border: 1px solid #071b2c;
+  border-radius: 20px;
+  background-color: #ffffff;
+  color: #071b2c;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.specialist-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 92px;
+  height: 92px;
+  margin-bottom: 15px;
+  border-radius: 50%;
+  background-color: #e6f5fc;
+  color: #0863df;
+  transition: color 0.25s ease;
+}
+
+.specialist-icon .material-symbols-outlined {
+  font-size: 44px;
+  line-height: 1;
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 48;
+}
+
+.card-title {
+  margin: 0 0 10px;
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.card-description {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+/* Card hover state */
+.specialist-card:hover {
+  background-color: #0860d9;
+  color: #ffffff;
+}
+
+.specialist-card:hover .specialist-icon {
+  color: #0876b9;
+}
+
+/* ==============================
+   Tablet: two cards per row
+   ============================== */
+@media (max-width: 1024px) {
+  .specialists-section {
+    width: min(760px, calc(100% - 48px));
+    margin: 60px auto;
+  }
+
+  .specialists-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .section-title {
+    font-size: 40px;
+  }
+}
+
+/* ==============================
+   Mobile: four cards stacked
+   ============================== */
+@media (max-width: 600px) {
+  .specialists-section {
+    width: calc(100% - 36px);
+    margin: 40px auto;
+  }
+
+  .section-title {
+    margin-bottom: 28px;
+    font-size: 32px;
+  }
+
+  .specialists-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .specialist-card {
+    min-height: auto;
+    padding: 28px 24px;
+  }
+
+  .specialist-icon {
+    width: 82px;
+    height: 82px;
+  }
+
+  .card-title {
+    font-size: 21px;
+  }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .specialist-card,
+  .specialist-icon {
+    transition: none;
+  }
+}
